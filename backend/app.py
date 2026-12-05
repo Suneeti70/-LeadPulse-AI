@@ -1178,10 +1178,10 @@ def campaign_stats(connection, user_id, campaign_id=None):
         f"""
         SELECT campaign_id,
                COUNT(*) AS total,
-               SUM(category = 'Hot') AS hot,
-               SUM(category = 'Warm') AS warm,
-               SUM(category = 'Cold') AS cold,
-               SUM(status = 'Converted') AS converted,
+               SUM(CASE WHEN category = 'Hot' THEN 1 ELSE 0 END) AS hot,
+               SUM(CASE WHEN category = 'Warm' THEN 1 ELSE 0 END) AS warm,
+               SUM(CASE WHEN category = 'Cold' THEN 1 ELSE 0 END) AS cold,
+               SUM(CASE WHEN status = 'Converted' THEN 1 ELSE 0 END) AS converted,
                ROUND(AVG(score), 1) AS avg_score
         FROM leads WHERE {where} GROUP BY campaign_id
         """,
