@@ -10,6 +10,10 @@ env/
 .env
 .env.*
 !.env.example
+backend/.flask_secret
+
+backend/flask_session/
+_safe_backup_20261030/
 
 # Frontend dependencies
 node_modules/
