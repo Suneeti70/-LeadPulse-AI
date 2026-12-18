@@ -984,13 +984,13 @@ def get_activities():
     with get_db_connection() as connection:
         rows = connection.execute(
             """
-            SELECT date(a.created_at) AS activity_date, COUNT(*) AS events
+            SELECT SUBSTR(a.created_at, 1, 10) AS activity_date, COUNT(*) AS events
             FROM lead_activities AS a
             JOIN leads AS l ON l.id = a.lead_id
             WHERE l.user_id = ?
-              AND date(a.created_at) >= ?
-              AND date(a.created_at) <= ?
-            GROUP BY date(a.created_at)
+              AND SUBSTR(a.created_at, 1, 10) >= ?
+              AND SUBSTR(a.created_at, 1, 10) <= ?
+            GROUP BY SUBSTR(a.created_at, 1, 10)
             """,
             (session["user_id"], start_date.isoformat(), today.isoformat()),
         ).fetchall()
